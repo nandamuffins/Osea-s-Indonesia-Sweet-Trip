@@ -5,7 +5,7 @@ import { anchorScene, TILE } from './Diorama.jsx';
 
 // Frames the whole board on the map, or one island on an island stop.
 // The view is fitted to the screen width, since phones are tall and narrow.
-const ISLAND_WIDTH = { sumatra: 6.2, java: 4.4, bali: 2.2, kalimantan: 5.6, sulawesi: 4.6 };
+const ISLAND_WIDTH = { sumatra: 6.2, java: 4.4, bali: 2.2, kalimantan: 5.6, sulawesi: 4.6, papua: 5.4 };
 
 // ?snap jumps straight to the shot (used for style-frame screenshots).
 const SNAP = typeof location !== 'undefined' && new URLSearchParams(location.search).has('snap');

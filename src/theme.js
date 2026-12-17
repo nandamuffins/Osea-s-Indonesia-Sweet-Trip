@@ -1,16 +1,23 @@
-// Art rules, locked on Day 1. Every colour in the app comes from here.
-// Keep it to this list: a small palette is what makes the clay look intentional.
+// Art rules. UI colours come from the "Kueh counter" palette in the Figma
+// style guide; scene colours are chosen to sit beside them without competing.
 export const palette = {
-  sky: '#cfe4f2',      // powder blue, archipelago background
-  mint: '#d4eedd',     // mint, island stop background
-  sea: '#86c6e3',      // sea tile
-  shallows: '#bfe6ef', // beach rim and shallow water
-  land: '#8cc98a',     // pandan green clay
-  sand: '#f3dfb4',     // sand and the cream of the cards
-  palm: '#a86a3d',     // palm sugar brown: volcanoes, trunks, accents
-  pink: '#f2909e',     // es pisang ijo pink: the one sharp accent (pin, buttons)
-  ink: '#25304f',      // text
-  cream: '#fff8ec',    // cards
+  // UI (Kueh counter)
+  cream: '#fff8eb',     // Coconut Cream: page background
+  plum: '#30223b',      // Plum Ink: text and icons
+  pandan: '#2c591e',    // Pandan Leaf: primary action
+  yam: '#603678',       // Purple Yam: secondary action
+  jelly: '#a5cd46',     // Pandan Jelly: highlights
+  rose: '#f3a9b8',      // Rose Kueh: badges, the map pin
+  ice: '#a5e0dd',       // Coconut Ice: tinted surfaces, shallow water
+  mango: '#ffbd73',     // Mango Swirl: playful accents
+  // Scene
+  sea: '#62c9d6',       // bright aqua water
+  soil: '#5fae45',      // island sides
+  grass: '#9fd25a',     // island top layer
+  sand: '#f6e2b3',      // beaches
+  palm: '#a86a3d',      // volcanoes, trunks
+  pine: '#3f8a3a',      // dark foliage
+  bush: '#b6dc5c',      // light foliage
 };
 
 // Clay material settings shared by every 3D piece (map, props, treats).
@@ -21,6 +28,15 @@ export const clay = {
   clearcoat: 0.08,
   clearcoatRoughness: 0.6,
   bumpScale: 0.6,
+};
+
+// Soft, fuzzy surfaces (clouds, bushes, hero treats): a flocked look.
+export const fuzz = {
+  roughness: 1,
+  sheen: 1,
+  sheenRoughness: 0.35,
+  clearcoat: 0,
+  bumpScale: 1.4,
 };
 
 // Map projection: degrees to scene units.

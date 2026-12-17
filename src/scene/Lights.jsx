@@ -5,7 +5,7 @@ import { Environment, Lightformer } from '@react-three/drei';
 export default function Lights({ shadowSize = 12 }) {
   return (
     <>
-      <hemisphereLight args={['#ffffff', '#b8d6e6', 1.1]} />
+      <hemisphereLight args={['#ffffff', '#cfe8c8', 1.1]} />
       <directionalLight
         position={[-6, 12, 7]}
         intensity={2.1}

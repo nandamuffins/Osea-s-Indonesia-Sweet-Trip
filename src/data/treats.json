@@ -5,58 +5,261 @@
       "name": "Sumatra",
       "open": true,
       "tagline": "Spice coast and honeycomb cakes",
-      "facts": ["Home of Medan's bika ambon", "Rich with coconut and pandan"],
-      "treats": ["bika-ambon", "kue-lapis"]
+      "facts": [
+        "Home of Medan's bika ambon",
+        "Lapis legit for every celebration"
+      ],
+      "treats": [
+        "bika-ambon",
+        "lapis-legit"
+      ]
     },
     {
       "id": "java",
       "name": "Java",
       "open": true,
       "tagline": "Volcanoes and palm sugar",
-      "facts": ["Street snacks steamed to order", "Gula jawa in almost everything"],
-      "treats": ["klepon", "kue-putu", "serabi"]
+      "facts": [
+        "Street snacks steamed to order",
+        "Gula jawa in almost everything"
+      ],
+      "treats": [
+        "klepon",
+        "kue-putu",
+        "getuk"
+      ]
     },
     {
       "id": "bali",
       "name": "Bali",
       "open": true,
       "tagline": "Rice terraces and black rice",
-      "facts": ["Sweets made for temple offerings", "Black rice from the terraces"],
-      "treats": ["pisang-rai", "laklak", "bubuh-injin"]
+      "facts": [
+        "Sweets made for temple offerings",
+        "Black rice from the terraces"
+      ],
+      "treats": [
+        "pisang-rai",
+        "laklak",
+        "bubuh-injin"
+      ]
     },
     {
       "id": "kalimantan",
       "name": "Kalimantan",
       "open": true,
       "tagline": "River markets of Banjarmasin",
-      "facts": ["Banjar cakes for breaking the fast", "Floating markets at dawn"],
-      "treats": ["bingka", "amparan-tatak"]
+      "facts": [
+        "Banjar cakes for breaking the fast",
+        "Floating markets at dawn"
+      ],
+      "treats": [
+        "bingka",
+        "amparan-tatak"
+      ]
     },
     {
       "id": "sulawesi",
       "name": "Sulawesi",
       "open": true,
       "tagline": "Bugis sweets and Dutch tarts",
-      "facts": ["Makassar's famous green bananas", "Manado's coconut tart"],
-      "treats": ["es-pisang-ijo", "barongko", "klappertaart"]
+      "facts": [
+        "Makassar's famous green bananas",
+        "Manado's coconut tart"
+      ],
+      "treats": [
+        "es-pisang-ijo",
+        "klappertaart"
+      ]
     },
-    { "id": "maluku", "name": "Maluku", "open": false, "tagline": "The spice islands", "facts": ["Coming on a later trip"], "treats": [] },
-    { "id": "papua", "name": "Papua", "open": false, "tagline": "Sago country", "facts": ["Coming on a later trip"], "treats": [] }
+    {
+      "id": "maluku",
+      "name": "Maluku",
+      "open": false,
+      "tagline": "The spice islands",
+      "facts": [
+        "Coming on a later trip"
+      ],
+      "treats": []
+    },
+    {
+      "id": "papua",
+      "name": "Papua",
+      "open": true,
+      "tagline": "Sago country",
+      "facts": [
+        "Sago from the swamp forests",
+        "Dutch-era tarts in Jayapura"
+      ],
+      "treats": [
+        "kue-lontar",
+        "sagu-lempeng"
+      ]
+    }
   ],
   "treats": {
-    "bika-ambon": { "name": "Bika ambon", "local": "Medan", "island": "sumatra", "story": "A golden cake riddled with honeycomb tunnels, scented with pandan and lime leaf.", "colors": ["#f4c35a", "#e9a93a"], "search": "bika ambon recipe" },
-    "kue-lapis": { "name": "Kue lapis", "local": "Layer cake", "island": "sumatra", "story": "Steamed one thin layer at a time, then peeled apart strip by strip.", "colors": ["#f2909e", "#fff8ec"], "search": "kue lapis recipe" },
-    "klepon": { "name": "Klepon", "local": "Java", "island": "java", "story": "Pandan rice balls that burst with molten palm sugar, rolled in fresh coconut.", "colors": ["#7cc47a", "#fff8ec"], "model": "klepon", "search": "klepon recipe" },
-    "kue-putu": { "name": "Kue putu", "local": "Java", "island": "java", "story": "Steamed in bamboo tubes, sold from carts you hear whistling down the street.", "colors": ["#8fd18c", "#a86a3d"], "search": "kue putu bambu recipe" },
-    "serabi": { "name": "Serabi", "local": "Bandung and Solo", "island": "java", "story": "Coconut milk pancakes cooked in small clay pans over charcoal.", "colors": ["#fff1d6", "#a86a3d"], "search": "serabi recipe" },
-    "pisang-rai": { "name": "Pisang rai", "local": "Bali", "island": "bali", "story": "Bananas wrapped in rice flour dough, boiled, then rolled in grated coconut.", "colors": ["#fff8ec", "#f3dfb4"], "search": "pisang rai recipe" },
-    "laklak": { "name": "Laklak", "local": "Bali", "island": "bali", "story": "Little green rice pancakes topped with coconut and palm sugar syrup.", "colors": ["#a7d98f", "#a86a3d"], "search": "laklak bali recipe" },
-    "bubuh-injin": { "name": "Bubuh injin", "local": "Black rice pudding", "island": "bali", "story": "Black sticky rice simmered soft and finished with salted coconut milk.", "colors": ["#4a2f4f", "#fff8ec"], "search": "bubur injin recipe" },
-    "bingka": { "name": "Bingka", "local": "Banjarmasin", "island": "kalimantan", "story": "A flower-shaped baked custard cake, a favourite for breaking the fast.", "colors": ["#f4c35a", "#c98a3a"], "search": "bingka banjar recipe" },
-    "amparan-tatak": { "name": "Amparan tatak", "local": "Banjarmasin", "island": "kalimantan", "story": "Soft layers of banana cake under a silky coconut milk top.", "colors": ["#fff8ec", "#f4d58a"], "search": "amparan tatak recipe" },
-    "es-pisang-ijo": { "name": "Es pisang ijo", "local": "Makassar", "island": "sulawesi", "story": "A banana in a green pandan coat, served over ice with pink syrup.", "colors": ["#7cc47a", "#f2909e"], "model": "es-pisang-ijo", "search": "es pisang ijo recipe" },
-    "barongko": { "name": "Barongko", "local": "Bugis", "island": "sulawesi", "story": "Banana pudding steamed in a banana leaf parcel, once made for royalty.", "colors": ["#f3dfb4", "#6fb07a"], "search": "barongko recipe" },
-    "klappertaart": { "name": "Klappertaart", "local": "Manado", "island": "sulawesi", "story": "A Dutch-era coconut custard tart, baked with young coconut and raisins.", "colors": ["#fff1d6", "#e9b062"], "search": "klappertaart recipe" }
+    "bika-ambon": {
+      "name": "Bika ambon",
+      "local": "Medan",
+      "island": "sumatra",
+      "story": "A golden cake riddled with honeycomb tunnels, scented with pandan and lime leaf.",
+      "colors": [
+        "#f4c35a",
+        "#e9a93a"
+      ],
+      "search": "bika ambon recipe"
+    },
+    "klepon": {
+      "name": "Klepon",
+      "local": "Java",
+      "island": "java",
+      "story": "Pandan rice balls that burst with molten palm sugar, rolled in fresh coconut.",
+      "colors": [
+        "#7cc47a",
+        "#fff8ec"
+      ],
+      "model": "klepon",
+      "search": "klepon recipe"
+    },
+    "kue-putu": {
+      "name": "Kue putu",
+      "local": "Java",
+      "island": "java",
+      "story": "Steamed in bamboo tubes, sold from carts you hear whistling down the street.",
+      "colors": [
+        "#8fd18c",
+        "#a86a3d"
+      ],
+      "search": "kue putu bambu recipe"
+    },
+    "pisang-rai": {
+      "name": "Pisang rai",
+      "local": "Bali",
+      "island": "bali",
+      "story": "Bananas wrapped in rice flour dough, boiled, then rolled in grated coconut.",
+      "colors": [
+        "#fff8ec",
+        "#f3dfb4"
+      ],
+      "search": "pisang rai recipe"
+    },
+    "laklak": {
+      "name": "Laklak",
+      "local": "Bali",
+      "island": "bali",
+      "story": "Little green rice pancakes topped with coconut and palm sugar syrup.",
+      "colors": [
+        "#a7d98f",
+        "#a86a3d"
+      ],
+      "search": "laklak bali recipe"
+    },
+    "bubuh-injin": {
+      "name": "Bubuh injin",
+      "local": "Black rice pudding",
+      "island": "bali",
+      "story": "Black sticky rice simmered soft and finished with salted coconut milk.",
+      "colors": [
+        "#4a2f4f",
+        "#fff8ec"
+      ],
+      "search": "bubur injin recipe"
+    },
+    "bingka": {
+      "name": "Bingka",
+      "local": "Banjarmasin",
+      "island": "kalimantan",
+      "story": "A flower-shaped baked custard cake, a favourite for breaking the fast.",
+      "colors": [
+        "#f4c35a",
+        "#c98a3a"
+      ],
+      "search": "bingka banjar recipe"
+    },
+    "amparan-tatak": {
+      "name": "Amparan tatak",
+      "local": "Banjarmasin",
+      "island": "kalimantan",
+      "story": "Soft layers of banana cake under a silky coconut milk top.",
+      "colors": [
+        "#fff8ec",
+        "#f4d58a"
+      ],
+      "search": "amparan tatak recipe"
+    },
+    "es-pisang-ijo": {
+      "name": "Es pisang ijo",
+      "local": "Makassar",
+      "island": "sulawesi",
+      "story": "A banana in a green pandan coat, served over ice with pink syrup.",
+      "colors": [
+        "#7cc47a",
+        "#f2909e"
+      ],
+      "model": "es-pisang-ijo",
+      "search": "es pisang ijo recipe"
+    },
+    "klappertaart": {
+      "name": "Klappertaart",
+      "local": "Manado",
+      "island": "sulawesi",
+      "story": "A Dutch-era coconut custard tart, baked with young coconut and raisins.",
+      "colors": [
+        "#fff1d6",
+        "#e9b062"
+      ],
+      "search": "klappertaart recipe"
+    },
+    "lapis-legit": {
+      "name": "Lapis legit",
+      "local": "Thousand layer cake",
+      "island": "sumatra",
+      "story": "A buttery spiced cake baked one thin layer at a time, sometimes over twenty layers.",
+      "colors": [
+        "#f4c35a",
+        "#a86a3d"
+      ],
+      "search": "lapis legit recipe"
+    },
+    "kue-lontar": {
+      "name": "Kue lontar",
+      "local": "Papua",
+      "island": "papua",
+      "story": "A Dutch-era custard tart from Papua, with a crisp pastry rim and a soft golden centre.",
+      "colors": [
+        "#ffd27a",
+        "#e9a93a"
+      ],
+      "search": "kue lontar papua recipe"
+    },
+    "sagu-lempeng": {
+      "name": "Sagu lempeng",
+      "local": "Papua",
+      "island": "papua",
+      "story": "Sago baked into crisp slabs in clay moulds, made to keep for long journeys.",
+      "colors": [
+        "#c9a27a",
+        "#a86a3d"
+      ],
+      "search": "sagu lempeng recipe"
+    },
+    "getuk": {
+      "name": "Getuk",
+      "local": "Central Java",
+      "island": "java",
+      "story": "Steamed cassava mashed with palm sugar, rolled into soft logs and topped with grated coconut.",
+      "colors": [
+        "#a5cd46",
+        "#ffbd73"
+      ],
+      "search": "getuk recipe"
+    }
   },
-  "recipeSites": ["cookpad.com", "resepkoki.id", "masakapahariini.com", "sajiansedap.grid.id", "wandercooks.com"]
+  "recipeSites": [
+    "cookpad.com",
+    "resepkoki.id",
+    "masakapahariini.com",
+    "sajiansedap.grid.id",
+    "wandercooks.com"
+  ]
 }

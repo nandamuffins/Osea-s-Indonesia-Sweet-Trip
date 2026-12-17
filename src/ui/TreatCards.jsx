@@ -10,8 +10,8 @@ export default function TreatCards({ island, treats, onOpen }) {
             <TreatArt colors={t.colors} />
             <h2>{t.name}</h2>
             <p className="tag">{t.story}</p>
-            <button className="go" onClick={e => { e.stopPropagation(); onOpen(id); }}>
-              {t.model ? 'Spin it in 3D' : 'Find a recipe'}
+            <button className={t.model ? "go alt" : "go"} onClick={e => { e.stopPropagation(); onOpen(id); }}>
+              {t.model ? "Spin it in 3D" : "Find a recipe"}
             </button>
           </article>
         );

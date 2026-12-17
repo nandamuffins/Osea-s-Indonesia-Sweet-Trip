@@ -1,7 +1,6 @@
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
-import { RoundedBox } from '@react-three/drei';
 import islandsData from '../data/islands.json';
 import { palette, toScene } from '../theme.js';
 import { clayMaterial } from './clay.js';
@@ -45,14 +44,18 @@ function useIslandGeometry() {
     const h = Math.min(0.26, 0.06 + Math.sqrt(areaU) * 0.07);
     const land = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: true, bevelThickness: b * 0.9, bevelSize: b, bevelSegments: 5, curveSegments: 4 });
     const beach = new THREE.ExtrudeGeometry(shape, { depth: 0.01, bevelEnabled: true, bevelThickness: 0.03, bevelSize: b * 2.2 + 0.03, bevelSegments: 3, curveSegments: 4 });
+    // lighter grass layer on top, inset from the coast: the two-tone toy look
+    const cap = new THREE.ExtrudeGeometry(shape, { depth: 0.01, bevelEnabled: true, bevelThickness: b * 0.5, bevelSize: b * 0.35, bevelSegments: 4, curveSegments: 4 });
     land.rotateX(-Math.PI / 2);
     beach.rotateX(-Math.PI / 2);
-    return { key: i, group: groupOf(isl), land, beach, landTop: h + b * 0.9, ring: isl.ring, area: isl.area };
+    cap.rotateX(-Math.PI / 2);
+    cap.translate(0, h + b * 0.55, 0);
+    return { key: i, group: groupOf(isl), land, beach, cap, landTop: h + b * 1.05, ring: isl.ring, area: isl.area };
   }), []);
 }
 
 function Trees({ islands }) {
-  const { crowns, trunks } = useMemo(() => {
+  const { all } = useMemo(() => {
     let seed = 11;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     const out = [];
@@ -73,17 +76,34 @@ function Trees({ islands }) {
         placed++;
       }
     }
-    const crowns = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), clayMaterial('#6fb07a'), out.length);
-    const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.3, 1, 8), clayMaterial(palette.palm), out.length);
+    // three kinds, like the references: tall capsule trees, soft pines, fuzzy bushes
+    const kinds = out.map((_, i) => i % 3);
+    const count = k => kinds.filter(x => x === k).length;
+    const pineGeo = new THREE.LatheGeometry(
+      Array.from({ length: 14 }, (_, i) => { const t = i / 13; return new THREE.Vector2(Math.max(0.001, (1 - t) * 0.9 * Math.sqrt(Math.sin(Math.PI * Math.min(1, t * 0.55 + 0.45)))), t * 2.6); }), 20);
+    const caps = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.55, 1.1, 8, 16), clayMaterial('#4e9f3f'), count(0));
+    const pines = new THREE.InstancedMesh(pineGeo, clayMaterial(palette.pine), count(1));
+    const bushes = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 18, 12), clayMaterial(palette.bush, { fuzzy: true }), count(2) * 3);
+    const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.22, 1, 8), clayMaterial(palette.palm), count(0) + count(1));
     const o = new THREE.Object3D();
+    const n = [0, 0, 0]; let tr = 0;
+    const put = (m, i, x, y, z, sx, sy, sz, ry = 0) => { o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.set(sx, sy, sz); o.updateMatrix(); m.setMatrixAt(i, o.matrix); };
     out.forEach((t, i) => {
-      o.position.set(t.x, t.y + t.s * 1.5, t.z); o.scale.set(t.s, t.s * 0.85, t.s); o.updateMatrix(); crowns.setMatrixAt(i, o.matrix);
-      o.position.set(t.x, t.y + t.s * 0.45, t.z); o.scale.set(t.s, t.s * 1.1, t.s); o.updateMatrix(); trunks.setMatrixAt(i, o.matrix);
+      const k = kinds[i], s = t.s;
+      if (k === 0) { put(caps, n[0]++, t.x, t.y + s * 1.9, t.z, s, s, s); put(trunks, tr++, t.x, t.y + s * 0.5, t.z, s, s * 1.0, s); }
+      if (k === 1) { put(pines, n[1]++, t.x, t.y + s * 0.5, t.z, s * 0.75, s * 0.9, s * 0.75); put(trunks, tr++, t.x, t.y + s * 0.3, t.z, s, s * 0.6, s); }
+      if (k === 2) {
+        const b = s * 0.75;
+        put(bushes, n[2]++, t.x, t.y + b * 0.5, t.z, b, b * 0.85, b);
+        put(bushes, n[2]++, t.x + b * 0.9, t.y + b * 0.35, t.z + b * 0.3, b * 0.7, b * 0.6, b * 0.7);
+        put(bushes, n[2]++, t.x - b * 0.8, t.y + b * 0.3, t.z + b * 0.4, b * 0.6, b * 0.5, b * 0.6);
+      }
     });
-    for (const m of [crowns, trunks]) { m.castShadow = true; m.receiveShadow = true; }
-    return { crowns, trunks };
+    const all = [caps, pines, bushes, trunks];
+    for (const m of all) { m.castShadow = true; m.receiveShadow = true; }
+    return { all };
   }, [islands]);
-  return <><primitive object={crowns} /><primitive object={trunks} /></>;
+  return all.map((m, i) => <primitive key={i} object={m} />);
 }
 
 const volcanoGeo = (() => {
@@ -127,7 +147,7 @@ function Cloud({ position, scale = 1, speed = 1 }) {
     ref.current.position.y = position[1] + Math.sin(t) * 0.08;
     ref.current.position.x = position[0] + Math.sin(t * 0.37) * 0.25;
   });
-  const m = clayMaterial('#ffffff', { roughness: 0.8 });
+  const m = clayMaterial('#ffffff', { fuzzy: true });
   return (
     <group ref={ref} position={position} scale={scale}>
       {[[0, 0, 0, 0.42], [0.42, -0.06, 0.05, 0.3], [-0.4, -0.08, 0, 0.28], [0.12, 0.16, -0.05, 0.3]].map(([x, y, z, r], i) => (
@@ -141,9 +161,11 @@ function Cloud({ position, scale = 1, speed = 1 }) {
 
 function Island({ geo, selected, dim, onPick }) {
   const ref = useRef();
-  const land = clayMaterial(palette.land);
-  const landSel = clayMaterial('#a3dba0');
-  const landDim = clayMaterial('#a9cfa6');
+  const soil = clayMaterial(palette.soil);
+  const grass = clayMaterial(palette.grass);
+  const grassSel = clayMaterial('#c4e86e');
+  const soilDim = clayMaterial('#7fb86a');
+  const grassDim = clayMaterial('#b9dc84');
   useFrame((_, dt) => {
     if (!ref.current) return;
     const target = selected ? 0.14 : 0;
@@ -153,7 +175,8 @@ function Island({ geo, selected, dim, onPick }) {
   return (
     <group ref={ref}>
       <mesh geometry={geo.beach} material={clayMaterial(palette.sand)} receiveShadow onClick={pick} />
-      <mesh geometry={geo.land} material={selected ? landSel : dim ? landDim : land} castShadow receiveShadow onClick={pick} />
+      <mesh geometry={geo.land} material={dim ? soilDim : soil} castShadow receiveShadow onClick={pick} />
+      <mesh geometry={geo.cap} material={selected ? grassSel : dim ? grassDim : grass} receiveShadow onClick={pick} />
     </group>
   );
 }
@@ -170,10 +193,10 @@ function Pin({ id }) {
   });
   return (
     <group ref={ref} visible={!!id} scale={1.3}>
-      <mesh material={clayMaterial(palette.pink)} castShadow position={[0, 0.12, 0]}>
+      <mesh material={clayMaterial(palette.rose)} castShadow position={[0, 0.12, 0]}>
         <sphereGeometry args={[0.17, 24, 16]} />
       </mesh>
-      <mesh material={clayMaterial(palette.pink)} castShadow position={[0, -0.1, 0]} rotation={[Math.PI, 0, 0]}>
+      <mesh material={clayMaterial(palette.rose)} castShadow position={[0, -0.1, 0]} rotation={[Math.PI, 0, 0]}>
         <coneGeometry args={[0.1, 0.3, 20]} />
       </mesh>
       <mesh material={clayMaterial(palette.cream)} position={[0, 0.14, 0.13]}>
@@ -183,7 +206,35 @@ function Pin({ id }) {
   );
 }
 
-export const TILE = { w: 16.2, d: 9.4 };
+export const TILE = { w: 17.4, d: 9.6 };
+
+// A rounded dish, like the round diorama bases in the references:
+// aqua water on a thick cream plate.
+function capsule(w, d) {
+  const r = d / 2, s = new THREE.Shape();
+  s.moveTo(-w / 2 + r, -r);
+  s.lineTo(w / 2 - r, -r);
+  s.absarc(w / 2 - r, 0, r, -Math.PI / 2, Math.PI / 2, false);
+  s.lineTo(-w / 2 + r, r);
+  s.absarc(-w / 2 + r, 0, r, Math.PI / 2, Math.PI * 1.5, false);
+  return s;
+}
+function Plate() {
+  const [water, plate] = useMemo(() => {
+    const opts = (depth, bev) => ({ depth, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 8, curveSegments: 48 });
+    const w = new THREE.ExtrudeGeometry(capsule(TILE.w, TILE.d), opts(0.3, 0.18));
+    const p = new THREE.ExtrudeGeometry(capsule(TILE.w + 0.5, TILE.d + 0.5), opts(0.5, 0.3));
+    w.rotateX(-Math.PI / 2); w.translate(0, -0.48, 0.8);
+    p.rotateX(-Math.PI / 2); p.translate(0, -1.25, 0.8);
+    return [w, p];
+  }, []);
+  return (
+    <>
+      <mesh geometry={water} receiveShadow material={clayMaterial(palette.sea, { roughness: 0.35, clearcoat: 0.4, bumpScale: 0.25 })} />
+      <mesh geometry={plate} receiveShadow castShadow material={clayMaterial(palette.cream)} />
+    </>
+  );
+}
 
 export default function Diorama({ selected, focus, onPick }) {
   const islands = useIslandGeometry();
@@ -191,8 +242,7 @@ export default function Diorama({ selected, focus, onPick }) {
   return (
     <group>
       {/* sea tile on a cream base, like a toy board */}
-      <RoundedBox args={[TILE.w, 0.7, TILE.d]} radius={0.3} smoothness={6} position={[0, -0.35, 0.8]} receiveShadow material={clayMaterial(palette.sea, { roughness: 0.38, clearcoat: 0.35, bumpScale: 0.25 })} />
-      <RoundedBox args={[TILE.w + 0.6, 0.9, TILE.d + 0.6]} radius={0.4} smoothness={6} position={[0, -0.95, 0.8]} receiveShadow castShadow material={clayMaterial(palette.cream)} />
+      <Plate />
       {islands.map(g => (
         <Island key={g.key} geo={g} selected={g.group && g.group === selected} dim={focus && g.group !== focus} onPick={onPick} />
       ))}

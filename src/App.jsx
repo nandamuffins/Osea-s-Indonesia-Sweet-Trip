@@ -8,7 +8,6 @@ import IslandCards from './ui/IslandCards.jsx';
 import TreatCards from './ui/TreatCards.jsx';
 import TreatSheet from './ui/TreatSheet.jsx';
 import content from './data/treats.json';
-import { palette } from './theme.js';
 
 const islandById = Object.fromEntries(content.islands.map(i => [i.id, i]));
 
@@ -32,10 +31,9 @@ export default function App() {
 
   const go = hash => { location.hash = hash; };
   const focus = route.island;
-  const bg = focus ? palette.mint : palette.sky;
 
   return (
-    <div className="app" style={{ background: bg }}>
+    <div className={focus ? 'app at-island' : 'app'}>
       <div className="stage">
         <Canvas
           shadows="soft"

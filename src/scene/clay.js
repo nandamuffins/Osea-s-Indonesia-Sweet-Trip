@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { clay } from '../theme.js';
+import { clay, fuzz } from '../theme.js';
 
 // A soft, blotchy noise used as a bump map, so surfaces read as hand-pressed
 // clay instead of perfect plastic. Generated once, shared by every material.
@@ -35,17 +35,19 @@ const cache = new Map();
 export function clayMaterial(color, opts = {}) {
   const key = color + JSON.stringify(opts);
   if (cache.has(key)) return cache.get(key);
+  const { fuzzy, ...rest } = opts;
+  const base = fuzzy ? fuzz : clay;
   const m = new THREE.MeshPhysicalMaterial({
     color,
-    roughness: clay.roughness,
-    sheen: clay.sheen,
-    sheenRoughness: clay.sheenRoughness,
-    sheenColor: new THREE.Color('#ffffff'),
-    clearcoat: clay.clearcoat,
+    roughness: base.roughness,
+    sheen: base.sheen,
+    sheenRoughness: base.sheenRoughness,
+    sheenColor: new THREE.Color(fuzzy ? '#fffdf5' : '#ffffff'),
+    clearcoat: base.clearcoat,
     clearcoatRoughness: clay.clearcoatRoughness,
     bumpMap: clayBump(),
-    bumpScale: clay.bumpScale,
-    ...opts,
+    bumpScale: base.bumpScale,
+    ...rest,
   });
   cache.set(key, m);
   return m;
